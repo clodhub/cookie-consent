@@ -1,0 +1,44 @@
+{
+  "id": "com.clodhub.cookie-consent",
+  "name": "Cookie consent",
+  "kind": "component",
+  "status": "example",
+  "package": "pkg:clod/com.clodhub/cookie-consent",
+  "version": "0.1.0",
+  "ports": [
+    {
+      "id": "cookie-consent",
+      "name": "Cookie consent",
+      "direction": "output",
+      "kind": "interface",
+      "type": "com.clodhub/cookie-consent",
+      "version": "1.0.0"
+    }
+  ],
+  "settings": [
+    {
+      "id": "cookieName",
+      "name": "Cookiename",
+      "type": "string",
+      "required": false,
+      "secret": false,
+      "default": "shop_cookie_consent"
+    },
+    {
+      "id": "maxAgeDays",
+      "name": "Maxagedays",
+      "type": "number",
+      "required": false,
+      "secret": false,
+      "default": 365
+    },
+    {
+      "id": "categories",
+      "name": "Categories",
+      "type": "string",
+      "required": false,
+      "secret": false,
+      "default": "analytics marketing"
+    }
+  ]
+}

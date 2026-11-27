@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "id": "cookie-consent-connected",
+  "title": "Cookie consent: connected consumer",
+  "status": "example",
+  "view": "component",
+  "focus": "component",
+  "definitions": [
+    {
+      "id": "com.clodhub.cookie-consent",
+      "name": "Cookie consent",
+      "kind": "component",
+      "status": "example",
+      "package": "pkg:clod/com.clodhub/cookie-consent",
+      "version": "0.1.0",
+      "ports": [
+        {
+          "id": "cookie-consent",
+          "name": "Cookie consent",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/cookie-consent",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": [
+        {
+          "id": "cookieName",
+          "name": "Cookiename",
+          "type": "string",
+          "required": false,
+          "secret": false,
+          "default": "shop_cookie_consent"
+        },
+        {
+          "id": "maxAgeDays",
+          "name": "Maxagedays",
+          "type": "number",
+          "required": false,
+          "secret": false,
+          "default": 365
+        },
+        {
+          "id": "categories",
+          "name": "Categories",
+          "type": "string",
+          "required": false,
+          "secret": false,
+          "default": "analytics marketing"
+        }
+      ]
+    },
+    {
+      "id": "consumer",
+      "name": "Example application consumer",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "cookie-consent",
+          "name": "Cookie consent",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/cookie-consent",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        }
+      ],
+      "settings": []
+    }
+  ],
+  "instances": [
+    {
+      "id": "component",
+      "name": "Cookie consent",
+      "definition": "com.clodhub.cookie-consent",
+      "configuration": {}
+    },
+    {
+      "id": "consumer",
+      "name": "Example consumer",
+      "definition": "consumer",
+      "configuration": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "component",
+        "port": "cookie-consent"
+      },
+      "target": {
+        "instance": "consumer",
+        "port": "cookie-consent"
+      }
+    }
+  ]
+}

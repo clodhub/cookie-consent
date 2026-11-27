@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "jobs": [
+    "cookie-consent"
+  ],
+  "profiles": [
+    {
+      "id": "any",
+      "load": {},
+      "cost": "none",
+      "regions": [
+        "any"
+      ],
+      "compliance": []
+    }
+  ],
+  "notes": "A library: it runs in the visitor's browser and needs no provider."
+}

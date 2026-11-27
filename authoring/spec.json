@@ -1,0 +1,267 @@
+{
+  "name": "cookie-consent",
+  "version": "0.1.0",
+  "sourceRevision": "219d7dc979278f850fe0efd83c5e11eee26c3217",
+  "title": "Cookie consent",
+  "description": "The visitor's cookie consent by category, kept in a cookie that the shop's sibling sites share, for a banner the application renders.",
+  "facilities": [
+    {
+      "id": "cookie-consent",
+      "description": "The consent model (essential always, other categories on a yes), its cookies for the host and its parent domain, and a store a banner subscribes to"
+    }
+  ],
+  "provides": [
+    {
+      "id": "cookie-consent",
+      "type": "com.clodhub/cookie-consent",
+      "version": "1.0.0",
+      "path": "interfaces/cookie-consent.json"
+    }
+  ],
+  "requires": [],
+  "collect": [
+    {
+      "id": "cookieName",
+      "type": "string",
+      "grammar": "identifier",
+      "required": false,
+      "secret": false,
+      "default": "shop_cookie_consent"
+    },
+    {
+      "id": "maxAgeDays",
+      "type": "integer",
+      "grammar": "integer",
+      "required": false,
+      "secret": false,
+      "default": 365
+    },
+    {
+      "id": "categories",
+      "type": "string",
+      "grammar": "label",
+      "required": false,
+      "secret": false,
+      "default": "analytics marketing"
+    }
+  ],
+  "dependencies": [],
+  "tools": {
+    "node": "26.5"
+  },
+  "suites": [
+    {
+      "id": "web",
+      "argv": [
+        "node",
+        "--test",
+        "tests/web.test.ts"
+      ]
+    }
+  ],
+  "templates": [
+    "implementation/web/settings.ts"
+  ],
+  "text": {
+    "purpose": "European law asks a site to set cookies that are not essential (analytics, marketing) only after the visitor agrees. This component keeps that choice: a consent maps each category to yes or no, with essential cookies always allowed; `allows(consent, \"analytics\")` tells the page whether to load a tracker. The choice is stored in one cookie written twice, for the host's parent domain (so `shop.example.com` and `www.example.com` share it) and for the host alone (so it holds where the browser refuses the parent, such as `localhost`, an IP address or a hosting provider's shared domain). `createConsentStore` reads and writes it for a banner and tells subscribers when it changes; the banner itself is the application's, in its own design and words.",
+    "userInputs": "`cookieName` names the consent cookie. `maxAgeDays` is how long the choice is kept before the banner asks again (browsers keep no cookie longer than 400 days). `categories` lists the categories the banner asks about, separated by spaces (`analytics marketing`), or `none` for a shop that sets no optional cookies; adding a category later asks every visitor again.",
+    "integration": "The banner component creates one store on the client with `installedSettings()`: `createConsentStore({ document, name: cookieName, categories, maxAgeDays })` (the host comes from `location.hostname`). It shows while `store.current()` is null (React: `useSyncExternalStore(store.subscribe, store.current, () => null)`), offers accept all, reject all and a choice per category, and calls `store.save(...)`. Scripts that set optional cookies (analytics) start only when `allows(store.current(), category)` is true, and again after each save. A server component reads the same choice from the request with `readConsent(cookieHeader, cookieName)`. Web only: nothing runs on the server except that read.",
+    "infrastructure": "No service or account.",
+    "verification": "`tests/web.test.ts` checks the settings template and its forms, the consent model, the parent domain rule (never for localhost, IP addresses or hosts directly under a top-level domain), the two cookies with the source's attributes and order, reading the source's cookie format, the store's snapshot and listeners, the banner showing until every category is answered, a left-out category saved as refused, the host taken from `location`, and the example banner loading analytics only after a yes. The class suite (`classes/cookie-consent-class/check.mjs`) runs the shared contract against a cookie jar that follows browser rules: two sibling sites sharing a choice, a withdrawal on one winning on the other, a new category asking again, expiry, and a host under a public suffix.",
+    "scenarios": "A visitor to `booking.example.com` accepts analytics; on `www.example.com` the banner does not show again and the tracker starts. She later rejects all on the main site and the booking site stops loading the tracker. A shop without analytics sets `categories` to `none` and shows no banner.",
+    "updates": "Patch updates replace the files only. A changed `cookieName` or a new category shows the banner to every visitor again. Removing the component removes the banner's model; stored cookies expire on their own."
+  },
+  "agentInstructions": "Select this component for the cookie-consent slot of every web shop. Keep `categories` at `analytics marketing` when the shop may add a tracker, or set `none` when it sets only essential cookies. Leave `cookieName` and `maxAgeDays` at their defaults unless the owner asks. Connect the provided `cookie-consent` to the application's banner; no component requires it.",
+  "developerInstructions": "Nothing to supply. Write the banner's texts in the shop's languages and list every cookie in the cookie policy page. Load analytics or marketing scripts only behind `allows(...)`. To check: open the site in a private window, see the banner, reject all, and confirm in the browser's storage panel that only essential cookies are set.",
+  "suitability": {
+    "format": 1,
+    "jobs": [
+      "cookie-consent"
+    ],
+    "profiles": [
+      {
+        "id": "any",
+        "load": {},
+        "cost": "none",
+        "regions": [
+          "any"
+        ],
+        "compliance": []
+      }
+    ],
+    "notes": "A library: it runs in the visitor's browser and needs no provider."
+  },
+  "infrastructure": {
+    "accounts": [],
+    "deployedReason": "No deployed service: the consent lives in the visitor's browser cookies."
+  },
+  "modules": {
+    "web": "web/index.ts"
+  },
+  "toolchains": {
+    "web": [
+      {
+        "name": "node",
+        "versionRange": ">=26.5.0 <27.0.0",
+        "probe": [
+          "node",
+          "--version"
+        ],
+        "install": {
+          "macos": [
+            "brew",
+            "install",
+            "node"
+          ],
+          "windows": [
+            "winget",
+            "install",
+            "--exact",
+            "--id",
+            "OpenJS.NodeJS"
+          ],
+          "linux": null
+        },
+        "manual": "Without the package manager, install Node 26 from nodejs.org (the installer, or the zip or tar archive with its folder put first on PATH); on Linux also from the NodeSource repository."
+      }
+    ]
+  },
+  "upstream": [],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=26.5.0 <27.0.0"
+    },
+    "frameworks": {},
+    "dependencies": [],
+    "styles": {
+      "scope": "none",
+      "namespaces": [],
+      "conflicts": []
+    }
+  },
+  "maintenance": {
+    "owners": [
+      "Level N Ltd"
+    ],
+    "contact": "https://github.com/clodhub/cookie-consent/issues",
+    "repository": "https://github.com/clodhub/cookie-consent",
+    "updates": {
+      "source": "https://github.com/clodhub/cookie-consent/releases",
+      "strategy": "manual"
+    }
+  },
+  "classes": [
+    {
+      "reference": {
+        "name": "pkg:clod/com.clodhub/cookie-consent-class",
+        "version": "1.0.0",
+        "digest": "020e9d11df4e64ab63612f2018b24b9c2b4a455dbcfdaeb62321c8b856f673de"
+      },
+      "descriptor": {
+        "format": 3,
+        "name": "pkg:clod/com.clodhub/cookie-consent-class",
+        "version": "1.0.0",
+        "title": "Cookie consent",
+        "summary": "The visitor's cookie consent by category, kept in a cookie shared by the sites under one parent domain, for a banner the application renders",
+        "category": "people-and-accounts/preferences",
+        "presentation": "none",
+        "provides": [
+          {
+            "type": "com.clodhub/cookie-consent",
+            "version": "1.0.0",
+            "path": "classes/cookie-consent-class/cookie-consent.json",
+            "modules": {
+              "web": [
+                "web/index.ts"
+              ]
+            }
+          }
+        ],
+        "requires": [],
+        "settings": {
+          "type": "object",
+          "properties": {
+            "cookieName": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+            },
+            "maxAgeDays": {
+              "type": "integer"
+            },
+            "categories": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9 -]{0,63}$"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "inventory": [
+          {
+            "path": "classes/cookie-consent-class/check.mjs",
+            "digest": "1d84341b3e0355bb4ac6ca07b5e3724f0d72341b54748e8796612b79cf538b06"
+          },
+          {
+            "path": "classes/cookie-consent-class/cookie-consent.json",
+            "digest": "20e449987fd9ce621ce3fd1bc9aea091d3b5768dd7dff1e3f33b606b7d270edb"
+          },
+          {
+            "path": "classes/cookie-consent-class/jar.mjs",
+            "digest": "b8a4eb79d763c422164e72583b117a77ce33088a82ae320272ed9f6c15eb0ebd"
+          },
+          {
+            "path": "classes/cookie-consent-class/runtime.mjs",
+            "digest": "1d85f0dae92d5c6c859cd48a4211a933718ae3e168554a2b00806183c4b661f0"
+          }
+        ],
+        "verification": [
+          {
+            "id": "shared",
+            "root": "package",
+            "argv": [
+              "node",
+              "classes/cookie-consent-class/check.mjs"
+            ],
+            "cwd": ".",
+            "prepare": [],
+            "tools": {
+              "node": "26.5"
+            },
+            "fixtures": [
+              "classes/cookie-consent-class/check.mjs",
+              "classes/cookie-consent-class/jar.mjs"
+            ],
+            "locks": [],
+            "network": false,
+            "timeoutSeconds": 60,
+            "expectedExit": 0,
+            "scope": "required-local",
+            "requirements": []
+          }
+        ]
+      }
+    }
+  ],
+  "implements": [
+    {
+      "name": "pkg:clod/com.clodhub/cookie-consent-class",
+      "version": "1.0.0",
+      "digest": "020e9d11df4e64ab63612f2018b24b9c2b4a455dbcfdaeb62321c8b856f673de"
+    }
+  ],
+  "release": {
+    "channel": "features",
+    "fixes": []
+  },
+  "images": [],
+  "vulnerabilityWaivers": [],
+  "supportedPlatforms": [
+    "web"
+  ],
+  "licence": "Apache-2.0",
+  "licenceFile": "LICENCE",
+  "noticeFile": "NOTICE",
+  "platforms": [
+    "web"
+  ]
+}
