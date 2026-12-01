@@ -1,6 +1,6 @@
 {
   "name": "cookie-consent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "sourceRevision": "219d7dc979278f850fe0efd83c5e11eee26c3217",
   "title": "Cookie consent",
   "description": "The visitor's cookie consent by category, kept in a cookie that the shop's sibling sites share, for a banner the application renders.",
@@ -154,13 +154,13 @@
     {
       "reference": {
         "name": "pkg:clod/com.clodhub/cookie-consent-class",
-        "version": "1.0.0",
-        "digest": "020e9d11df4e64ab63612f2018b24b9c2b4a455dbcfdaeb62321c8b856f673de"
+        "version": "1.1.0",
+        "digest": "486460ca5bd334d0bbd6c698b43fa9fb37afacd0aa0883be7b3bd2bfbe219ff8"
       },
       "descriptor": {
         "format": 3,
         "name": "pkg:clod/com.clodhub/cookie-consent-class",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "title": "Cookie consent",
         "summary": "The visitor's cookie consent by category, kept in a cookie shared by the sites under one parent domain, for a banner the application renders",
         "category": "people-and-accounts/preferences",
@@ -199,7 +199,7 @@
         "inventory": [
           {
             "path": "classes/cookie-consent-class/check.mjs",
-            "digest": "1d84341b3e0355bb4ac6ca07b5e3724f0d72341b54748e8796612b79cf538b06"
+            "digest": "b404f2d67e5a828cc8a425d816940c08bd0588c03e45d09260623fee3948d1d6"
           },
           {
             "path": "classes/cookie-consent-class/cookie-consent.json",
@@ -245,8 +245,8 @@
   "implements": [
     {
       "name": "pkg:clod/com.clodhub/cookie-consent-class",
-      "version": "1.0.0",
-      "digest": "020e9d11df4e64ab63612f2018b24b9c2b4a455dbcfdaeb62321c8b856f673de"
+      "version": "1.1.0",
+      "digest": "486460ca5bd334d0bbd6c698b43fa9fb37afacd0aa0883be7b3bd2bfbe219ff8"
     }
   ],
   "release": {

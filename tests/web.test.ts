@@ -60,7 +60,7 @@ test("the consent model: essential always, other categories only on a yes", () =
 });
 
 test("parentDomain gives the host's own parent domain, never for localhost or an address", () => {
-  assert.equal(parentDomain("beauty.example.com"), "example.com");
+  assert.equal(parentDomain("book.example.com"), "example.com");
   assert.equal(parentDomain("a.b.example.co.uk"), "b.example.co.uk");
   assert.equal(parentDomain("WWW.Example.Com."), "example.com");
   for (const host of ["example.com", "localhost", "app.localhost", "127.0.0.1", "10.0.0.8", "::1", "[2001:db8::1]", "printer", "", "  ", undefined, null,
@@ -70,7 +70,7 @@ test("parentDomain gives the host's own parent domain, never for localhost or an
 });
 
 test("consentCookies writes the parent-domain cookie first, then the host-only one, each with path /, a max-age and SameSite Lax", () => {
-  const cookies = consentCookies(acceptAll(categories), { name: "shop_cookie_consent", maxAgeDays: 365, hostname: "beauty.example.com" });
+  const cookies = consentCookies(acceptAll(categories), { name: "shop_cookie_consent", maxAgeDays: 365, hostname: "book.example.com" });
   const value = encodeURIComponent(JSON.stringify({ essential: true, analytics: true, marketing: true }));
   // Path /, max-age a year, SameSite Lax, the domain cookie then the host one.
   assert.deepEqual(cookies, [

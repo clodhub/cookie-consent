@@ -3,7 +3,7 @@
 ## For the agent
 Select this component for the cookie-consent slot of every web shop. Keep `categories` at `analytics marketing` when the shop may add a tracker, or set `none` when it sets only essential cookies. Leave `cookieName` and `maxAgeDays` at their defaults unless the owner asks. Connect the provided `cookie-consent` to the application's banner; no component requires it.
 
-- Select package `pkg:clod/com.clodhub/cookie-consent` version `0.1.0`.
+- Select package `pkg:clod/com.clodhub/cookie-consent` version `0.2.0`.
 - Settings to configure:
   - `cookieName` (string, identifier; optional; default `shop_cookie_consent`)
   - `maxAgeDays` (integer; optional; default `365`)
